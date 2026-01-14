@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گزارش‌ها - لیسه ذکور برگر</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- هدر -->
+<header>
+<div class="container">
+<div class="header-main">
+<div class="school-info">
+<h1><i class="fas fa-chart-bar"></i> گزارش‌ها و آمار</h1>
+<p class="subtitle">لیسه ذکور برگر</p>
+</div>
+<div class="header-actions">
+<button id="back-to-main" class="btn btn-secondary">
+<i class="fas fa-arrow-right"></i> بازگشت
+</button>
+<button id="print-report" class="btn btn-primary">
+<i class="fas fa-print"></i> چاپ گزارش
+</button>
+</div>
+</div>
+</div>
+</header>
+<nav class="main-nav">
+<div class="container">
+<ul class="nav-menu">
+<li><a href="index.html"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+<li><a href="attendance.html"><i class="fas fa-calendar-check"></i> حضور و غیاب</a></li>
+<li><a href="reports.html"><i class="fas fa-chart-bar"></i> گزارش‌ها</a></li>
+<li><a href="settings.html"><i class="fas fa-cog"></i> تنظیمات</a></li>
+</ul>
+</div>
+</nav>
+<main class="container">
+<!-- فیلترهای گزارش -->
+<div class="report-filters">
+<div class="filter-group">
+<label for="report-type"><i class="fas fa-chart-pie"></i> نوع گزارش</label>
+<select id="report-type">
+<option value="overview">نمای کلی</option>
+<option value="attendance">حضور و غیاب</option>
+<option value="grades">نمرات</option>
+<option value="class-distribution">توزیع صنف‌ها</option>
+<option value="monthly">گزارش ماهانه</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="report-class"><i class="fas fa-graduation-cap"></i> صنف</label>
+<select id="report-class">
+<option value="">همه صنف‌ها</option>
+<option value="1">صنف ۱</option>
+<option value="2">صنف ۲</option>
+<option value="3">صنف ۳</option>
+<option value="4">صنف ۴</option>
+<option value="5">صنف ۵</option>
+<option value="6">صنف ۶</option>
+<option value="7">صنف ۷</option>
+<option value="8">صنف ۸</option>
+<option value="9">صنف ۹</option>
+<option value="10">صنف ۱۰</option>
+<option value="11">صنف ۱۱</option>
+<option value="12">صنف ۱۲</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="report-month"><i class="fas fa-calendar"></i> ماه</label>
+<select id="report-month">
+<option value="all">همه ماه‌ها</option>
+<option value="1">حمل</option>
+<option value="2">ثور</option>
+<option value="3">جوزا</option>
+<option value="4">سرطان</option>
+<option value="5">اسد</option>
+<option value="6">سنبله</option>
+<option value="7">میزان</option>
+<option value="8">عقرب</option>
+<option value="9">قوس</option>
+<option value="10">جدی</option>
+<option value="11">دلو</option>
+<option value="12">حوت</option>
+</select>
+</div>
+<button id="generate-report" class="btn btn-primary">
+<i class="fas fa-sync"></i> تولید گزارش
+</button>
+</div>
+<!-- کارت‌های خلاصه -->
+<div class="summary-cards">
+<div class="summary-card">
+<div class="summary-header">
+<i class="fas fa-users"></i>
+<h3>شاگردان</h3>
+</div>
+<div class="summary-body">
+<div class="summary-item">
+<span>کل شاگردان</span>
+<strong id="total-students">0</strong>
+</div>
+<div class="summary-item">
+<span>پرترین صنف</span>
+<strong id="largest-class">-</strong>
+</div>
+<div class="summary-item">
+<span>کمترین صنف</span>
+<strong id="smallest-class">-</strong>
+</div>
+</div>
+</div>
+<div class="summary-card">
+<div class="summary-header">
+<i class="fas fa-chart-line"></i>
+<h3>آمار نمرات</h3>
+</div>
+<div class="summary-body">
+<div class="summary-item">
+<span>میانگین نمرات</span>
+<strong id="avg-grades">0</strong>
+</div>
+<div class="summary-item">
+<span>بیشترین نمره</span>
+<strong id="max-grade">0</strong>
+</div>
+<div class="summary-item">
+<span>کمترین نمره</span>
+<strong id="min-grade">0</strong>
+</div>
+</div>
+</div>
+<div class="summary-card">
+<div class="summary-header">
+<i class="fas fa-calendar-check"></i>
+<h3>حضور و غیاب</h3>
+</div>
+<div class="summary-body">
+<div class="summary-item">
+<span>میانگین حضور</span>
+<strong id="avg-attendance">0%</strong>
+</div>
+<div class="summary-item">
+<span>بهترین حضور</span>
+<strong id="best-attendance">0%</strong>
+</div>
+<div class="summary-item">
+<span>بدترین حضور</span>
+<strong id="worst-attendance">0%</strong>
+</div>
+</div>
+</div>
+</div>
+<!-- نمودارها -->
+<div class="charts-container">
+<div class="chart-card">
+<h3><i class="fas fa-chart-pie"></i> توزیع صنف‌ها</h3>
+<div class="chart-wrapper">
+<canvas id="classDistributionChart"></canvas>
+</div>
+</div>
+<div class="chart-card">
+<h3><i class="fas fa-chart-bar"></i> میانگین نمرات بر اساس صنف</h3>
+<div class="chart-wrapper">
+<canvas id="gradesByClassChart"></canvas>
+</div>
+</div>
+<div class="chart-card">
+<h3><i class="fas fa-chart-line"></i> روند حضور ماهانه</h3>
+<div class="chart-wrapper">
+<canvas id="monthlyAttendanceChart"></canvas>
+</div>
+</div>
+<div class="chart-card">
+<h3><i class="fas fa-chart-area"></i> وضعیت شاگردان</h3>
+<div class="chart-wrapper">
+<canvas id="studentsStatusChart"></canvas>
+</div>
+</div>
+</div>
+<!-- جدول گزارش -->
+<div class="report-table-container">
+<h3><i class="fas fa-table"></i> جدول جزئیات</h3>
+<table class="report-table">
+<thead>
+<tr>
+<th>صنف</th>
+<th>تعداد شاگرد</th>
+<th>میانگین نمره</th>
+<th>میانگین حضور</th>
+<th>بهترین نمره</th>
+<th>ضعیف‌ترین نمره</th>
+<th>وضعیت کلی</th>
+</tr>
+</thead>
+<tbody id="report-details">
+<!-- با JavaScript پر می‌شود -->
+</tbody>
+</table>
+</div>
+</main>
+<script src="reports.js"></script>
+</body>
+</html>

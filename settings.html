@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنظیمات سیستم - لیسه ذکور برگر</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<!-- هدر -->
+<header>
+<div class="container">
+<div class="header-main">
+<div class="school-info">
+<h1><i class="fas fa-cog"></i> تنظیمات سیستم</h1>
+<p class="subtitle">لیسه ذکور برگر</p>
+</div>
+<div class="header-actions">
+<button id="back-to-main" class="btn btn-secondary">
+<i class="fas fa-arrow-right"></i> بازگشت
+</button>
+<button id="save-settings" class="btn btn-primary">
+<i class="fas fa-save"></i> ذخیره تنظیمات
+</button>
+</div>
+</div>
+</div>
+</header>
+<nav class="main-nav">
+<div class="container">
+<ul class="nav-menu">
+<li><a href="index.html"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+<li><a href="attendance.html"><i class="fas fa-calendar-check"></i> حضور و غیاب</a></li>
+<li><a href="reports.html"><i class="fas fa-chart-bar"></i> گزارش‌ها</a></li>
+<li><a href="settings.html" class="active"><i class="fas fa-cog"></i> تنظیمات</a></li>
+</ul>
+</div>
+</nav>
+<main class="container">
+<!-- کارت‌های تنظیمات -->
+<div class="settings-cards">
+<!-- تنظیمات مدرسه -->
+<div class="settings-card">
+<div class="settings-card-header">
+<h3><i class="fas fa-school"></i> تنظیمات مدرسه</h3>
+</div>
+<div class="settings-card-body">
+<div class="form-group">
+<label for="school-name">نام مدرسه</label>
+<input type="text" id="school-name" value="لیسه ذکور برگر">
+</div>
+<div class="form-group">
+<label for="school-address">آدرس مدرسه</label>
+<textarea id="school-address" rows="2">کابل، چهلستون، لیسه ذکور برگر</textarea>
+</div>
+<div class="form-group">
+<label for="school-phone">شماره تماس</label>
+<input type="tel" id="school-phone" value="۰۷۷۰۰۰۰۰۰۰">
+</div>
+<div class="form-group">
+<label for="principal-name">نام مدیر</label>
+<input type="text" id="principal-name" value="">
+</div>
+</div>
+</div>
+<!-- تنظیمات تحصیلی -->
+<div class="settings-card">
+<div class="settings-card-header">
+<h3><i class="fas fa-graduation-cap"></i> تنظیمات تحصیلی</h3>
+</div>
+<div class="settings-card-body">
+<div class="form-group">
+<label for="min-attendance">حداقل درصد حضور قبولی</label>
+<input type="number" id="min-attendance" min="0" max="100" value="75">
+<small>درصد</small>
+</div>
+<div class="form-group">
+<label for="passing-grade">حداقل نمره قبولی</label>
+<input type="number" id="passing-grade" min="0" max="100" value="40">
+<small>از ۱۰۰</small>
+</div>
+<div class="form-group">
+<label for="school-year">سال تحصیلی</label>
+<input type="text" id="school-year" value="۱۴۰۳-۱۴۰۴">
+</div>
+<div class="form-group">
+<label for="max-absence">حداکثر غیبت مجاز</label>
+<input type="number" id="max-absence" min="0" value="10">
+<small>روز</small>
+</div>
+</div>
+</div>
+<!-- تنظیمات سیستم -->
+<div class="settings-card">
+<div class="settings-card-header">
+<h3><i class="fas fa-desktop"></i> تنظیمات سیستم</h3>
+</div>
+<div class="settings-card-body">
+<div class="form-group">
+<label class="checkbox-label">
+<input type="checkbox" id="auto-save" checked>
+<span>ذخیره خودکار</span>
+</label>
+</div>
+<div class="form-group">
+<label class="checkbox-label">
+<input type="checkbox" id="notifications" checked>
+<span>اعلان‌ها</span>
+</label>
+</div>
+<div class="form-group">
+<label class="checkbox-label">
+<input type="checkbox" id="backup-reminder">
+<span>یادآوری پشتیبان‌گیری</span>
+</label>
+</div>
+<div class="form-group">
+<label for="theme">تم رنگ</label>
+<select id="theme">
+<option value="default">پیش‌فرض (آبی)</option>
+<option value="green">سبز</option>
+<option value="purple">بنفش</option>
+<option value="dark">تیره</option>
+</select>
+</div>
+</div>
+</div>
+<!-- پشتیبان‌گیری -->
+<div class="settings-card">
+<div class="settings-card-header">
+<h3><i class="fas fa-database"></i> مدیریت داده‌ها</h3>
+</div>
+<div class="settings-card-body">
+<div class="data-stats">
+<div class="data-stat">
+<span>شاگردان</span>
+<strong id="students-count">0</strong>
+</div>
+<div class="data-stat">
+<span>حضور و غیاب</span>
+<strong id="attendance-count">0</strong>
+</div>
+<div class="data-stat">
+<span>حجم ذخیره</span>
+<strong id="storage-size">0 KB</strong>
+</div>
+</div>
+<div class="data-actions">
+<button id="export-all" class="btn btn-secondary">
+<i class="fas fa-download"></i> خروجی کامل
+</button>
+<button id="import-data" class="btn btn-outline">
+<i class="fas fa-upload"></i> ورودی داده
+</button>
+<button id="clear-data" class="btn btn-danger">
+<i class="fas fa-trash"></i> پاک کردن همه
+</button>
+</div>
+<div class="backup-info">
+<p><i class="fas fa-info-circle"></i> آخرین پشتیبان: <span id="last-backup">ندارد</span></p>
+</div>
+</div>
+</div>
+<!-- درباره سیستم -->
+<div class="settings-card">
+<div class="settings-card-header">
+<h3><i class="fas fa-info-circle"></i> درباره سیستم</h3>
+</div>
+<div class="settings-card-body">
+<div class="about-system">
+<div class="app-info">
+<h4>سیستم مدیریت شاگردان</h4>
+<p>نسخه: <strong>۲.۰.۰</strong></p>
+<p>طراحی شده برای: <strong>لیسه ذکور برگر</strong></p>
+<p>قابلیت: <strong>کار آفلاین کامل</strong></p>
+</div>
+<div class="system-info">
+<h5>مشخصات فنی:</h5>
+<ul>
+<li>ذخیره‌سازی: IndexedDB & LocalStorage</li>
+<li>پشتیبانی: تمام مرورگرهای مدرن</li>
+<li>حالت: Progressive Web App (PWA)</li>
+<li>زبان: HTML5, CSS3, JavaScript</li>
+</ul>
+</div>
+<div class="developer-info">
+<p><i class="fas fa-code"></i> توسعه داده شده برای مدیریت مکاتب افغانستان</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- مودال تایید پاک کردن -->
+<div id="confirm-clear-modal" class="modal">
+<div class="modal-content small">
+<div class="modal-header">
+<h2><i class="fas fa-exclamation-triangle"></i> هشدار!</h2>
+<button class="close-btn">&times;</button>
+</div>
+<div class="modal-body">
+<p>آیا مطمئن هستید که می‌خواهید تمام داده‌های سیستم را پاک کنید؟</p>
+<p class="warning-text">این عمل قابل بازگشت نیست!</p>
+<div class="warning-details">
+<p>مواردی که پاک خواهند شد:</p>
+<ul>
+<li>تمام شاگردان</li>
+<li>سوابق حضور و غیاب</li>
+<li>گزارش‌ها و آمار</li>
+<li>تنظیمات کاربری</li>
+</ul>
+</div>
+</div>
+<div class="modal-actions">
+<button id="cancel-clear" class="btn btn-outline">لغو</button>
+<button id="confirm-clear" class="btn btn-danger">پاک کردن همه داده‌ها</button>
+</div>
+</div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

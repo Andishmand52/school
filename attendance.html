@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حضور و غیاب - لیسه ذکور برگر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <div class="header-main">
+                <div class="school-info">
+                    <h1><i class="fas fa-calendar-check"></i> سیستم حضور و غیاب</h1>
+                    <p class="subtitle">لیسه ذکور برگر</p>
+                </div>
+                <div class="header-actions">
+                    <button id="back-to-main" class="btn btn-secondary">
+                        <i class="fas fa-arrow-right"></i> بازگشت
+                    </button>
+                    <button id="save-attendance" class="btn btn-primary">
+                        <i class="fas fa-save"></i> ذخیره حضور
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+                <li><a href="attendance.html" class="active"><i class="fas fa-calendar-check"></i> حضور و غیاب</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-bar"></i> گزارش‌ها</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> تنظیمات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- انتخاب تاریخ و صنف -->
+        <div class="attendance-controls">
+            <div class="control-group">
+                <label for="attendance-date"><i class="fas fa-calendar"></i> تاریخ</label>
+                <input type="date" id="attendance-date">
+            </div>
+            <div class="control-group">
+                <label for="attendance-class"><i class="fas fa-graduation-cap"></i> صنف</label>
+                <select id="attendance-class">
+                    <option value="">همه صنف‌ها</option>
+                    <option value="1">صنف ۱</option>
+                    <option value="2">صنف ۲</option>
+                    <option value="3">صنف ۳</option>
+                    <option value="4">صنف ۴</option>
+                    <option value="5">صنف ۵</option>
+                    <option value="6">صنف ۶</option>
+                    <option value="7">صنف ۷</option>
+                    <option value="8">صنف ۸</option>
+                    <option value="9">صنف ۹</option>
+                    <option value="10">صنف ۱۰</option>
+                    <option value="11">صنف ۱۱</option>
+                    <option value="12">صنف ۱۲</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="attendance-period"><i class="fas fa-clock"></i> زمان</label>
+                <select id="attendance-period">
+                    <option value="morning">صبح</option>
+                    <option value="afternoon">بعد از ظهر</option>
+                    <option value="full-day">تمام روز</option>
+                </select>
+            </div>
+            <button id="load-students" class="btn btn-primary">
+                <i class="fas fa-sync"></i> بارگذاری شاگردان
+            </button>
+        </div>
+
+        <!-- آمار روزانه -->
+        <div class="attendance-stats">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-info">
+                    <h3 id="total-present">0</h3>
+                    <p>حاضر</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-slash"></i>
+                <div class="stat-info">
+                    <h3 id="total-absent">0</h3>
+                    <p>غایب</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-clock"></i>
+                <div class="stat-info">
+                    <h3 id="total-late">0</h3>
+                    <p>تأخیر</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-percentage"></i>
+                <div class="stat-info">
+                    <h3 id="attendance-percentage">0%</h3>
+                    <p>درصد حضور</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول حضور و غیاب -->
+        <div class="attendance-table-container">
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>نام شاگرد</th>
+                        <th>صنف</th>
+                        <th>وضعیت</th>
+                        <th>زمان حضور</th>
+                        <th>تأخیر (دقیقه)</th>
+                        <th>یادداشت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="attendance-list">
+                    <!-- با JavaScript پر می‌شود -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- دکمه‌های گروهی -->
+        <div class="bulk-actions">
+            <button id="mark-all-present" class="btn btn-success">
+                <i class="fas fa-check-circle"></i> همه حاضر
+            </button>
+            <button id="mark-all-absent" class="btn btn-danger">
+                <i class="fas fa-times-circle"></i> همه غایب
+            </button>
+            <button id="mark-all-late" class="btn btn-warning">
+                <i class="fas fa-clock"></i> همه تأخیر
+            </button>
+            <button id="clear-all" class="btn btn-outline">
+                <i class="fas fa-eraser"></i> پاک کردن همه
+            </button>
+        </div>
+    </main>
+
+    <!-- مودال جزئیات -->
+    <div id="attendance-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-check"></i> جزئیات حضور</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="student-detail">
+                    <h3 id="detail-student-name"></h3>
+                    <p id="detail-student-class"></p>
+                </div>
+                <div class="attendance-detail-form">
+                    <div class="form-group">
+                        <label for="detail-status">وضعیت</label>
+                        <select id="detail-status">
+                            <option value="present">حاضر</option>
+                            <option value="absent">غایب</option>
+                            <option value="late">تأخیر</option>
+                            <option value="excused">معذور</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="detail-time">زمان حضور</label>
+                        <input type="time" id="detail-time" value="08:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="detail-late-minutes">دقیقه تأخیر</label>
+                        <input type="number" id="detail-late-minutes" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="detail-notes">یادداشت</label>
+                        <textarea id="detail-notes" rows="3" placeholder="دلیل غیاب یا تأخیر..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="save-detail" class="btn btn-primary">ذخیره</button>
+                <button id="cancel-detail" class="btn btn-outline">لغو</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="attendance.js"></script>
+</body>
+</html>
